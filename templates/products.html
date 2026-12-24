@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROGUE | Products</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <a href="{{ url_for('home') }}" class="logo">
+            <img src="{{ url_for('static', filename='images/rogue-logo.png') }}" alt="ROGUE">
+        </a>
+
+        <nav class="navigation">
+            <a href="{{ url_for('home') }}">HOME</a>
+            <a href="{{ url_for('products') }}" class="active">PRODUCTS</a>
+            <a href="{{ url_for('about') }}">ABOUT</a>
+            <a href="{{ url_for('contact') }}">CONTACT</a>
+        </nav>
+
+    </header>
+
+    <main class="products-page">
+
+        <section class="collection-heading">
+            <p class="eyebrow">DISCOVER ROGUE</p>
+            <h1>THE COLLECTION.</h1>
+            <p>Timepieces for those who refuse to blend in.</p>
+        </section>
+
+        <section class="product-grid">
+
+            {% for watch in watches %}
+
+            <a href="{{ url_for('product_detail', watch_id=watch.id) }}" class="product-card">
+
+                <div class="product-image">
+
+                    <img
+                        src="{{ url_for('static', filename='images/' + watch.image) }}"
+                        alt="{{ watch.name }}"
+                    >
+
+                    {% if watch.status == "NEW ARRIVAL" %}
+                        <span class="product-tag">NEW ARRIVAL</span>
+                    {% elif watch.status == "SPECIAL OFFER" %}
+                        <span class="product-tag sale-tag">SALE</span>
+                    {% endif %}
+
+                </div>
+
+                <div class="product-info">
+
+                    <h3>{{ watch.name }}</h3>
+
+                    <p class="product-price">
+
+                        {% if watch.old_price %}
+                            <span class="old-price">
+                                ₦{{ "{:,.0f}".format(watch.old_price) }}
+                            </span>
+                        {% endif %}
+
+                        ₦{{ "{:,.0f}".format(watch.price) }}
+
+                    </p>
+
+                    <span class="view-product">VIEW PRODUCT →</span>
+
+                </div>
+
+            </a>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 ROGUE. ALL RIGHTS RESERVED.</p>
+        <p>NOT MADE TO BLEND.</p>
+    </footer>
+
+</body>
+</html>

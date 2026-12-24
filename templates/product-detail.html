@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROGUE | {{ watch.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="{{ url_for('home') }}" class="logo">
+            <img src="{{ url_for('static', filename='images/rogue-logo.png') }}" alt="ROGUE">
+        </a>
+
+        <nav class="navigation">
+            <a href="{{ url_for('home') }}">HOME</a>
+            <a href="{{ url_for('products') }}">PRODUCTS</a>
+            <a href="{{ url_for('about') }}">ABOUT</a>
+            <a href="{{ url_for('contact') }}">CONTACT</a>
+        </nav>
+    </header>
+
+    <main class="product-detail-page">
+
+        <div class="product-breadcrumb">
+            <a href="{{ url_for('home') }}">HOME</a>
+            <span>/</span>
+            <a href="{{ url_for('products') }}">COLLECTION</a>
+            <span>/</span>
+            <span>{{ watch.name }}</span>
+        </div>
+
+        <section class="product-detail">
+
+            <div class="detail-image">
+                {% if watch.image %}
+                <img
+                    src="{{ url_for('static', filename='images/' + watch.image) }}"
+                    alt="{{ watch.name }}"
+                >
+                {% endif %}
+                <div class="detail-image-label">ROGUE TIMEPIECES</div>
+            </div>
+
+            <div class="detail-information">
+
+                <p class="eyebrow">{{ watch.category }}</p>
+
+                <h1>{{ watch.name }}</h1>
+
+                <p class="detail-subtitle">{{ watch.description }}</p>
+
+                <div class="detail-price-area">
+
+                    {% if watch.old_price %}
+                        <span class="detail-old-price">
+                            ₦{{ "{:,.0f}".format(watch.old_price) }}
+                        </span>
+
+                        {% set discount = ((watch.old_price - watch.price) / watch.old_price * 100)|round|int %}
+
+                        <span class="detail-discount">
+                            SAVE {{ discount }}%
+                        </span>
+                    {% endif %}
+
+                    <p class="detail-price">
+                        ₦{{ "{:,.0f}".format(watch.price) }}
+                    </p>
+
+                </div>
+
+                <div class="availability">
+                    <span class="availability-dot"></span>
+                    <span>{{ watch.status }}</span>
+                </div>
+
+                {% set order_message =
+                    "Hello ROGUE, I would like to order this watch:\n\n"
+                    ~ "PRODUCT: " ~ watch.name ~ "\n"
+                    ~ "CATEGORY: " ~ (watch.category or "Not specified") ~ "\n"
+                    ~ "PRICE: NGN " ~ "{:,.0f}".format(watch.price) ~ "\n"
+                    ~ "ORIGINAL PRICE: "
+                    ~ ("NGN " ~ "{:,.0f}".format(watch.old_price) if watch.old_price else "Not applicable") ~ "\n"
+                    ~ "DESCRIPTION: " ~ (watch.description or "Not specified") ~ "\n"
+                    ~ "MOVEMENT: " ~ (watch.get('movement') or "To be confirmed") ~ "\n"
+                    ~ "STRAP MATERIAL: " ~ (watch.get('strap_material') or "To be confirmed") ~ "\n"
+                    ~ "DIAL COLOUR: " ~ (watch.get('dial_colour') or "To be confirmed") ~ "\n"
+                    ~ "WATER RESISTANCE: " ~ (watch.get('water_resistance') or "To be confirmed") ~ "\n"
+                    ~ "AVAILABILITY: " ~ (watch.status or "To be confirmed") ~ "\n\n"
+                    ~ "Please provide details on how to complete my order."
+                %}
+
+                {% if contact_info and contact_info.whatsapp_number %}
+
+                <a
+                    href="https://wa.me/{{ contact_info.whatsapp_number | replace('+', '') | replace(' ', '') | replace('-', '') }}?text={{ order_message|urlencode }}"
+                    class="whatsapp-order"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    ORDER VIA WHATSAPP
+                </a>
+
+                {% else %}
+
+                <p class="order-note">
+                    WhatsApp ordering is currently unavailable.
+                    Please visit our Contact page for assistance.
+                </p>
+
+                {% endif %}
+
+                <p class="order-note">
+                    Your selected watch details will be included in your WhatsApp message.
+                </p>
+
+                <div class="detail-divider"></div>
+
+                <div class="detail-section">
+                    <h2>SPECIFICATIONS</h2>
+
+                    <div class="specification">
+                        <span>Movement</span>
+                        <span>{{ watch.get('movement') or 'To be confirmed' }}</span>
+                    </div>
+
+                    <div class="specification">
+                        <span>Strap Material</span>
+                        <span>{{ watch.get('strap_material') or 'To be confirmed' }}</span>
+                    </div>
+
+                    <div class="specification">
+                        <span>Dial</span>
+                        <span>{{ watch.get('dial_colour') or 'To be confirmed' }}</span>
+                    </div>
+
+                    <div class="specification">
+                        <span>Water Resistance</span>
+                        <span>{{ watch.get('water_resistance') or 'To be confirmed' }}</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="payment-section">
+            <h2>PAYMENT INFORMATION</h2>
+
+            <div class="payment-card">
+                <p>
+                    Payment details will be provided directly by ROGUE
+                    when your order is confirmed.
+                </p>
+
+                <p>
+                    Please confirm all payment details through our official
+                    WhatsApp contact before making a transfer.
+                </p>
+            </div>
+        </section>
+
+        <section class="delivery-section">
+            <h2>DELIVERY INFORMATION</h2>
+
+            <div class="delivery-grid">
+
+                <div class="delivery-item">
+                    <h3>01. PLACE YOUR ORDER</h3>
+                    <p>Contact us on WhatsApp to confirm your selected watch.</p>
+                </div>
+
+                <div class="delivery-item">
+                    <h3>02. CONFIRM PAYMENT</h3>
+                    <p>Our team will provide the necessary payment information.</p>
+                </div>
+
+                <div class="delivery-item">
+                    <h3>03. RECEIVE YOUR WATCH</h3>
+                    <p>Delivery arrangements will be confirmed with you.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="product-extra">
+
+            <div class="extra-block">
+                <h2>ABOUT THIS WATCH</h2>
+                <p>{{ watch.description }}</p>
+            </div>
+
+            <div class="extra-block">
+                <h2>WHAT'S IN THE BOX?</h2>
+                <p>
+                    Your ROGUE timepiece and its accompanying packaging.
+                    Please contact us if you need confirmation of the
+                    specific items included with this model.
+                </p>
+            </div>
+
+        </section>
+
+        <section class="recommended-products">
+
+            <div class="recommendation-heading">
+                <p class="eyebrow">DISCOVER MORE</p>
+                <h2>YOU MAY ALSO LIKE</h2>
+            </div>
+
+            <div class="recommendation-grid">
+
+                {% for recommended in recommended_watches %}
+
+                <div class="recommendation-card">
+
+                    <div class="recommendation-image">
+                        {% if recommended.image %}
+                        <img
+                            src="{{ url_for('static', filename='images/' + recommended.image) }}"
+                            alt="{{ recommended.name }}"
+                        >
+                        {% endif %}
+                    </div>
+
+                    <div class="recommendation-info">
+                        <h3>{{ recommended.name }}</h3>
+
+                        <p>
+                            ₦{{ "{:,.0f}".format(recommended.price) }}
+                        </p>
+
+                        <a href="{{ url_for('product_detail', watch_id=recommended.id) }}">
+                            VIEW PRODUCT
+                        </a>
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <section class="product-final-cta">
+            <h2>NOT MADE TO BLEND.</h2>
+            <p>Find your next statement piece.</p>
+
+            <a href="{{ url_for('products') }}" class="shop-button">
+                EXPLORE THE COLLECTION
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 ROGUE. ALL RIGHTS RESERVED.</p>
+        <p>NOT MADE TO BLEND. MADE TO STAND APART.</p>
+    </footer>
+
+</body>
+</html>

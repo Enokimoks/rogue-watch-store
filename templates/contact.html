@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROGUE | Contact Us</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="{{ url_for('home') }}" class="logo">
+            <img src="{{ url_for('static', filename='images/rogue-logo.png') }}" alt="ROGUE">
+        </a>
+
+        <nav class="navigation">
+            <a href="{{ url_for('home') }}">HOME</a>
+            <a href="{{ url_for('products') }}">PRODUCTS</a>
+            <a href="{{ url_for('about') }}">ABOUT</a>
+            <a href="{{ url_for('contact') }}" class="active">CONTACT</a>
+        </nav>
+    </header>
+
+    <main class="contact-page">
+
+        <section class="contact-hero">
+            <p class="eyebrow">WE'RE HERE FOR YOU</p>
+            <h1>GET IN TOUCH</h1>
+            <p>LET'S TALK.</p>
+        </section>
+
+        <section class="contact-content">
+
+            <div class="contact-intro">
+                <p class="eyebrow">CONTACT ROGUE</p>
+
+                <h2>
+                    {{ contact_info.contact_heading if contact_info and contact_info.contact_heading else "Have a question?" }}
+                </h2>
+
+                <p>
+                    {{ contact_info.contact_message if contact_info and contact_info.contact_message else "Whether you're interested in a watch, need more information, or simply want to connect, we'd be glad to hear from you." }}
+                </p>
+            </div>
+
+            <div class="contact-options">
+
+                <!-- WHATSAPP -->
+                <div class="contact-card">
+                    <h3>WHATSAPP</h3>
+
+                    <p>
+                        Reach us directly on WhatsApp for orders and general enquiries.
+                    </p>
+
+                    {% if contact_info and contact_info.whatsapp_number %}
+                    <a
+                        href="https://wa.me/{{ contact_info.whatsapp_number | replace('+', '') | replace(' ', '') | replace('-', '') }}"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        CHAT WITH US
+                    </a>
+                    {% else %}
+                    <span>WHATSAPP DETAILS COMING SOON</span>
+                    {% endif %}
+                </div>
+
+                <!-- PRODUCT ENQUIRIES -->
+                <div class="contact-card">
+                    <h3>PRODUCT ENQUIRIES</h3>
+
+                    <p>
+                        Interested in a particular watch? Explore our collection
+                        and find your next timepiece.
+                    </p>
+
+                    <a href="{{ url_for('products') }}">VIEW COLLECTION</a>
+                </div>
+
+                <!-- SOCIAL MEDIA -->
+                <div class="contact-card">
+                    <h3>SOCIAL MEDIA</h3>
+
+                    <p>
+                        Follow ROGUE for new arrivals, updates, and more.
+                    </p>
+
+                    {% if contact_info and (contact_info.instagram_url or contact_info.facebook_url or contact_info.tiktok_url) %}
+
+                        {% if contact_info.instagram_url %}
+                        <a href="{{ contact_info.instagram_url }}" target="_blank" rel="noopener">
+                            INSTAGRAM
+                        </a>
+                        {% endif %}
+
+                        {% if contact_info.facebook_url %}
+                        <a href="{{ contact_info.facebook_url }}" target="_blank" rel="noopener">
+                            FACEBOOK
+                        </a>
+                        {% endif %}
+
+                        {% if contact_info.tiktok_url %}
+                        <a href="{{ contact_info.tiktok_url }}" target="_blank" rel="noopener">
+                            TIKTOK
+                        </a>
+                        {% endif %}
+
+                    {% else %}
+                    <span>SOCIAL LINKS COMING SOON</span>
+                    {% endif %}
+                </div>
+
+                <!-- DIRECT CONTACT DETAILS -->
+                {% if contact_info and (contact_info.phone_number or contact_info.email or contact_info.business_address or contact_info.opening_hours) %}
+                <div class="contact-card">
+                    <h3>MORE INFORMATION</h3>
+
+                    {% if contact_info.phone_number %}
+                    <p>
+                        PHONE:
+                        <a href="tel:{{ contact_info.phone_number }}">
+                            {{ contact_info.phone_number }}
+                        </a>
+                    </p>
+                    {% endif %}
+
+                    {% if contact_info.email %}
+                    <p>
+                        EMAIL:
+                        <a href="mailto:{{ contact_info.email }}">
+                            {{ contact_info.email }}
+                        </a>
+                    </p>
+                    {% endif %}
+
+                    {% if contact_info.business_address %}
+                    <p>ADDRESS: {{ contact_info.business_address }}</p>
+                    {% endif %}
+
+                    {% if contact_info.opening_hours %}
+                    <p>OPENING HOURS: {{ contact_info.opening_hours }}</p>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+            </div>
+        </section>
+
+        <section class="contact-bottom">
+            <h2>MAKE YOUR STATEMENT.</h2>
+            <p>Find the watch that stands apart.</p>
+
+            <a href="{{ url_for('products') }}" class="shop-button">
+                EXPLORE THE COLLECTION
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© ROGUE. ALL RIGHTS RESERVED.</p>
+        <p>NOT MADE TO BLEND. MADE TO STAND APART.</p>
+    </footer>
+
+</body>
+</html>

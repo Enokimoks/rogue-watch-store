@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ROGUE | About Us</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <a href="{{ url_for('home') }}" class="logo">
+            <img src="{{ url_for('static', filename='images/rogue-logo.png') }}" alt="ROGUE">
+        </a>
+
+        <nav class="navigation">
+            <a href="{{ url_for('home') }}">HOME</a>
+            <a href="{{ url_for('products') }}">PRODUCTS</a>
+            <a href="{{ url_for('about') }}" class="active">ABOUT</a>
+            <a href="{{ url_for('contact') }}">CONTACT</a>
+        </nav>
+
+    </header>
+
+
+    <main class="about-page">
+
+        <!-- ABOUT HERO -->
+
+        <section class="about-hero">
+
+            {% if about_content and about_content.hero_image %}
+                <img src="{{ url_for('static', filename='images/' + about_content.hero_image) }}" alt="ROGUE">
+            {% else %}
+                <img src="{{ url_for('static', filename='images/hero-watch.jpg') }}" alt="ROGUE watch collection">
+            {% endif %}
+
+            <div class="about-hero-overlay"></div>
+
+            <div class="about-hero-content">
+
+                <p class="eyebrow">THE ROGUE IDENTITY</p>
+
+                <h1>
+                    {% if about_content and about_content.hero_heading %}
+                        {{ about_content.hero_heading }}
+                    {% else %}
+                        NOT MADE<br>TO BLEND.
+                    {% endif %}
+                </h1>
+
+                <p>
+                    {% if about_content and about_content.hero_subheading %}
+                        {{ about_content.hero_subheading }}
+                    {% else %}
+                        Don't follow the crowd. Find your identity.
+                        Wear what represents you.
+                    {% endif %}
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- OUR STORY -->
+
+        <section class="about-introduction">
+
+            <div class="about-section-label">
+                <p class="eyebrow">01 / OUR STORY</p>
+            </div>
+
+            <div class="about-introduction-content">
+
+                <h2>
+                    {% if about_content and about_content.story_heading %}
+                        {{ about_content.story_heading }}
+                    {% else %}
+                        BORN TO<br>STAND APART.
+                    {% endif %}
+                </h2>
+
+                <p style="white-space: pre-line;">
+                    {% if about_content and about_content.story_text %}
+                        {{ about_content.story_text }}
+                    {% else %}
+                        ROGUE began with a simple frustration:
+                        the lack of individuality in the fashion
+                        trends surrounding us.
+
+                        Too often, personal style becomes about
+                        following what's popular rather than
+                        expressing who you really are.
+
+                        We wanted to represent something different.
+                        Something that encourages people to discover
+                        their own identity instead of simply fitting in.
+                    {% endif %}
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- STORY PHOTOGRAPH -->
+
+        {% if about_content and about_content.story_image %}
+
+        <section style="padding: 0 8% 70px; background: var(--black);">
+
+            <img
+                src="{{ url_for('static', filename='images/' + about_content.story_image) }}"
+                alt="The ROGUE story"
+                style="width: 100%; max-height: 550px; object-fit: cover;"
+            >
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- OUR PHILOSOPHY -->
+
+        <section class="about-philosophy">
+
+            <div class="philosophy-image">
+
+                {% if about_content and about_content.philosophy_image %}
+                    <img src="{{ url_for('static', filename='images/' + about_content.philosophy_image) }}" alt="ROGUE timepiece">
+                {% else %}
+                    <img src="{{ url_for('static', filename='images/watch-1.jpg') }}" alt="ROGUE timepiece">
+                {% endif %}
+
+            </div>
+
+            <div class="philosophy-content">
+
+                <p class="eyebrow">02 / WHAT ROGUE MEANS</p>
+
+                <h2>
+                    {% if about_content and about_content.philosophy_heading %}
+                        {{ about_content.philosophy_heading }}
+                    {% else %}
+                        REBEL<br>WITH PURPOSE.
+                    {% endif %}
+                </h2>
+
+                <p style="white-space: pre-line;">
+                    {% if about_content and about_content.philosophy_text %}
+                        {{ about_content.philosophy_text }}
+                    {% else %}
+                        To us, being ROGUE means choosing to rebel
+                        against expectations, not through negativity,
+                        but through individuality.
+
+                        It means questioning trends, embracing
+                        your personal identity and creating a style
+                        that genuinely resonates with you.
+
+                        You don't have to dress like everyone else
+                        to belong. Your individuality is your strength.
+                    {% endif %}
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- BRAND STATEMENT -->
+
+        <section class="about-statement">
+
+            <p class="eyebrow">03 / OUR MINDSET</p>
+
+            <h2>DON'T FOLLOW.<br>SET THE TREND.</h2>
+
+            <span>NOT MADE TO BLEND.</span>
+
+        </section>
+
+
+        <!-- THE COLLECTION -->
+
+        <section class="about-introduction">
+
+            <div class="about-section-label">
+                <p class="eyebrow">04 / THE COLLECTION</p>
+            </div>
+
+            <div class="about-introduction-content">
+
+                <h2>STYLE THAT<br>SPEAKS.</h2>
+
+                <p>
+                    Our collection currently focuses on watches
+                    sourced from other brands and selected for
+                    people who appreciate personal style.
+
+                    Whether subtle or bold, the right timepiece
+                    can be more than an accessory. It can be
+                    an expression of who you are.
+
+                    Explore the collection and find something
+                    that feels like you.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- OUR AUDIENCE -->
+
+        <section class="about-philosophy about-audience">
+
+            <div class="philosophy-content">
+
+                <p class="eyebrow">05 / WHO WE ARE FOR</p>
+
+                <h2>OWN YOUR<br>IDENTITY.</h2>
+
+                <p>
+                    ROGUE speaks to individuals who aren't afraid
+                    to explore their own identity.
+
+                    Especially to a generation discovering who
+                    they are, defining their own style and
+                    refusing to be limited by expectations.
+                </p>
+
+                <p>
+                    Individuality. Uniqueness. Positive rebellion.
+                    Above all, understanding yourself.
+                </p>
+
+            </div>
+
+            <div class="philosophy-image">
+                <img src="{{ url_for('static', filename='images/watch-2.jpg') }}" alt="ROGUE watch collection">
+            </div>
+
+        </section>
+
+
+        <!-- PHOTO GALLERY -->
+
+        {% if about_gallery %}
+
+        <section class="about-photo-gallery" style="padding: 80px 8%; background: var(--black);">
+
+            <div class="section-heading">
+                <p class="eyebrow">INSIDE THE ROGUE WORLD</p>
+                <h2>THE ROGUE GALLERY.</h2>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px;">
+
+                {% for photo in about_gallery %}
+
+                <div style="background: var(--surface); overflow: hidden;">
+
+                    <img
+                        src="{{ url_for('static', filename='images/' + photo.image) }}"
+                        alt="{{ photo.caption or 'ROGUE gallery photograph' }}"
+                        style="width: 100%; height: 300px; object-fit: cover;"
+                    >
+
+                    {% if photo.caption %}
+                    <p style="padding: 15px; color: var(--white); font-size: 12px; letter-spacing: 1px;">
+                        {{ photo.caption }}
+                    </p>
+                    {% endif %}
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- CLOSING STATEMENT -->
+
+        <section class="about-statement">
+
+            <p class="eyebrow">THE ROGUE MINDSET</p>
+
+            <h2>
+                {% if about_content and about_content.closing_heading %}
+                    {{ about_content.closing_heading }}
+                {% else %}
+                    BE YOUR<br>OWN STANDARD.
+                {% endif %}
+            </h2>
+
+            <span>NOT MADE TO BLEND.</span>
+
+        </section>
+
+
+        <!-- FINAL CALL TO ACTION -->
+
+        <section class="about-cta">
+
+            <p class="eyebrow">FIND YOUR STYLE</p>
+
+            <h2>MAKE YOUR<br>STATEMENT.</h2>
+
+            <p>
+                {% if about_content and about_content.closing_text %}
+                    {{ about_content.closing_text }}
+                {% else %}
+                    Discover the collection. Choose what represents
+                    you. Never lose what makes you different.
+                {% endif %}
+            </p>
+
+            <a href="{{ url_for('products') }}" class="shop-button">
+                EXPLORE COLLECTION
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>© 2026 ROGUE. ALL RIGHTS RESERVED.</p>
+
+        <p>NOT MADE TO BLEND.</p>
+
+    </footer>
+
+</body>
+</html>

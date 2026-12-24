@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ROGUE | Not Made to Blend</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .announcement-section {
+            background: #18181B;
+            border-bottom: 1px solid #333;
+            padding: 18px 25px;
+            text-align: center;
+        }
+
+        .announcement-item {
+            margin-bottom: 12px;
+        }
+
+        .announcement-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .announcement-label {
+            color: #E51D38;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 7px;
+        }
+
+        .announcement-item h2 {
+            color: #F5F5F3;
+            font-size: 18px;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .announcement-item p {
+            color: #99999E;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <a href="{{ url_for('home') }}" class="logo">
+            <img
+                src="{{ url_for('static', filename='images/rogue-logo.png') }}"
+                alt="ROGUE"
+            >
+        </a>
+
+        <nav class="navigation">
+            <a href="{{ url_for('home') }}" class="active">HOME</a>
+            <a href="{{ url_for('products') }}">PRODUCTS</a>
+            <a href="{{ url_for('about') }}">ABOUT</a>
+            <a href="{{ url_for('contact') }}">CONTACT</a>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- ANNOUNCEMENTS -->
+
+        {% if announcements %}
+
+        <section class="announcement-section">
+
+            {% for announcement in announcements %}
+
+            <div class="announcement-item">
+
+                <p class="announcement-label">ROGUE UPDATE</p>
+
+                <h2>{{ announcement.title }}</h2>
+
+                {% if announcement.message %}
+                <p>{{ announcement.message }}</p>
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- HERO SECTION -->
+
+        <section class="hero">
+
+            <img
+                src="{{ url_for('static', filename='images/hero-watch.jpg') }}"
+                alt="ROGUE watch collection"
+                class="hero-image"
+            >
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <p class="eyebrow">ROGUE COLLECTION</p>
+
+                <h1>NOT MADE<br>TO BLEND.</h1>
+
+                <a href="{{ url_for('products') }}" class="shop-button">
+                    EXPLORE COLLECTION
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT ARRIVALS -->
+
+        <section class="recent-updates">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">THE LATEST</p>
+
+                <h2>RECENT ARRIVALS</h2>
+
+            </div>
+
+
+            <div class="slideshow">
+
+                {% for watch in watches %}
+
+                <a
+                    href="{{ url_for('product_detail', watch_id=watch.id) }}"
+                    class="slide"
+                >
+
+                    {% if watch.image %}
+
+                    <img
+                        src="{{ url_for('static', filename='images/' + watch.image) }}"
+                        alt="{{ watch.name }}"
+                    >
+
+                    {% else %}
+
+                    <div class="slide-placeholder">
+                        <p>ROGUE</p>
+                    </div>
+
+                    {% endif %}
+
+
+                    <div class="slide-info">
+
+                        <h3>{{ watch.name }}</h3>
+
+                        <p>₦{{ "{:,.0f}".format(watch.price) }}</p>
+
+                    </div>
+
+                </a>
+
+                {% else %}
+
+                <p class="empty-message">
+                    New arrivals coming soon.
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>© 2026 ROGUE. ALL RIGHTS RESERVED.</p>
+
+        <p>NOT MADE TO BLEND.</p>
+
+    </footer>
+
+</body>
+
+</html>
