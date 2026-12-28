@@ -1,11 +1,14 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>ROGUE | About Us</title>
+    <meta name="description" content="Discover ROGUE — a curated fashion and lifestyle destination built around individuality and personal expression.">
+
+    <title>ROGUE | The Identity</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
@@ -27,24 +30,29 @@
 
     </header>
 
-
     <main class="about-page">
 
-        <!-- ABOUT HERO -->
+        <!-- BRAND HERO -->
 
         <section class="about-hero">
 
             {% if about_content and about_content.hero_image %}
-                <img src="{{ url_for('static', filename='images/' + about_content.hero_image) }}" alt="ROGUE">
+                <img
+                    src="{{ url_for('static', filename='images/' + about_content.hero_image) }}"
+                    alt="ROGUE fashion and lifestyle"
+                >
             {% else %}
-                <img src="{{ url_for('static', filename='images/hero-watch.jpg') }}" alt="ROGUE watch collection">
+                <img
+                    src="{{ url_for('static', filename='images/hero-watch.jpg') }}"
+                    alt="ROGUE collection"
+                >
             {% endif %}
 
             <div class="about-hero-overlay"></div>
 
             <div class="about-hero-content">
 
-                <p class="eyebrow">THE ROGUE IDENTITY</p>
+                <p class="eyebrow">AN ATTITUDE. AN IDENTITY. A STATEMENT.</p>
 
                 <h1>
                     {% if about_content and about_content.hero_heading %}
@@ -58,22 +66,29 @@
                     {% if about_content and about_content.hero_subheading %}
                         {{ about_content.hero_subheading }}
                     {% else %}
-                        Don't follow the crowd. Find your identity.
-                        Wear what represents you.
+                        Your style. Your perspective. Your identity.
+                        Never settle for ordinary.
                     {% endif %}
                 </p>
 
+                <a href="{{ url_for('products') }}" class="shop-button">
+                    DISCOVER ROGUE →
+                </a>
+
             </div>
+
+            <span class="about-hero-index">01 — THE IDENTITY</span>
 
         </section>
 
 
-        <!-- OUR STORY -->
+        <!-- BRAND INTRODUCTION -->
 
         <section class="about-introduction">
 
             <div class="about-section-label">
-                <p class="eyebrow">01 / OUR STORY</p>
+                <p class="eyebrow">02 / WHERE IT BEGINS</p>
+                <span>THE ROGUE STORY</span>
             </div>
 
             <div class="about-introduction-content">
@@ -86,63 +101,68 @@
                     {% endif %}
                 </h2>
 
-                <p style="white-space: pre-line;">
-                    {% if about_content and about_content.story_text %}
-                        {{ about_content.story_text }}
-                    {% else %}
-                        ROGUE began with a simple frustration:
-                        the lack of individuality in the fashion
-                        trends surrounding us.
+                <p style="white-space: pre-line;">{% if about_content and about_content.story_text %}{{ about_content.story_text }}{% else %}ROGUE was built around a simple belief: personal style should be personal.
 
-                        Too often, personal style becomes about
-                        following what's popular rather than
-                        expressing who you really are.
+We live in a world full of trends, expectations and constantly changing ideas of what is fashionable. But the most interesting style has never been about following everyone else.
 
-                        We wanted to represent something different.
-                        Something that encourages people to discover
-                        their own identity instead of simply fitting in.
-                    {% endif %}
-                </p>
+It is about discovering what speaks to you, choosing what you love and wearing it with confidence.
+
+ROGUE brings together fashion, accessories and everyday essentials for people who appreciate individuality.
+
+Not simply to look different. But to feel like themselves.{% endif %}</p>
 
             </div>
 
         </section>
 
 
-        <!-- STORY PHOTOGRAPH -->
+        <!-- BRAND STORY IMAGE -->
 
-        {% if about_content and about_content.story_image %}
+        <section class="about-story-image">
 
-        <section style="padding: 0 8% 70px; background: var(--black);">
+            {% if about_content and about_content.story_image %}
+                <img
+                    src="{{ url_for('static', filename='images/' + about_content.story_image) }}"
+                    alt="The ROGUE story"
+                    loading="lazy"
+                >
+            {% else %}
+                <div class="about-story-fallback">
+                    <span>ROGUE</span>
+                    <p>AN EXPRESSION OF INDIVIDUALITY.</p>
+                </div>
+            {% endif %}
 
-            <img
-                src="{{ url_for('static', filename='images/' + about_content.story_image) }}"
-                alt="The ROGUE story"
-                style="width: 100%; max-height: 550px; object-fit: cover;"
-            >
+            <span>AN EXPRESSION OF INDIVIDUALITY.</span>
 
         </section>
 
-        {% endif %}
 
-
-        <!-- OUR PHILOSOPHY -->
+        <!-- BRAND PHILOSOPHY -->
 
         <section class="about-philosophy">
 
             <div class="philosophy-image">
 
                 {% if about_content and about_content.philosophy_image %}
-                    <img src="{{ url_for('static', filename='images/' + about_content.philosophy_image) }}" alt="ROGUE timepiece">
+                    <img
+                        src="{{ url_for('static', filename='images/' + about_content.philosophy_image) }}"
+                        alt="ROGUE style and identity"
+                        loading="lazy"
+                    >
                 {% else %}
-                    <img src="{{ url_for('static', filename='images/watch-1.jpg') }}" alt="ROGUE timepiece">
+                    <img
+                        src="{{ url_for('static', filename='images/hero-watch.jpg') }}"
+                        alt="ROGUE selected collection"
+                        loading="lazy"
+                    >
                 {% endif %}
 
             </div>
 
             <div class="philosophy-content">
 
-                <p class="eyebrow">02 / WHAT ROGUE MEANS</p>
+                <p class="eyebrow">03 / THE PHILOSOPHY</p>
 
                 <h2>
                     {% if about_content and about_content.philosophy_heading %}
@@ -152,22 +172,13 @@
                     {% endif %}
                 </h2>
 
-                <p style="white-space: pre-line;">
-                    {% if about_content and about_content.philosophy_text %}
-                        {{ about_content.philosophy_text }}
-                    {% else %}
-                        To us, being ROGUE means choosing to rebel
-                        against expectations, not through negativity,
-                        but through individuality.
+                <p style="white-space: pre-line;">{% if about_content and about_content.philosophy_text %}{{ about_content.philosophy_text }}{% else %}Being ROGUE is not about being different for attention.
 
-                        It means questioning trends, embracing
-                        your personal identity and creating a style
-                        that genuinely resonates with you.
+It is about having the confidence to make your own choices. To explore your taste. To appreciate what speaks to you rather than accepting what everyone else approves of.
 
-                        You don't have to dress like everyone else
-                        to belong. Your individuality is your strength.
-                    {% endif %}
-                </p>
+From the clothes you wear to the details you carry, every choice can express something about who you are.
+
+We believe individuality never goes out of style.{% endif %}</p>
 
             </div>
 
@@ -178,105 +189,143 @@
 
         <section class="about-statement">
 
-            <p class="eyebrow">03 / OUR MINDSET</p>
+            <p class="eyebrow">04 / THE MINDSET</p>
 
-            <h2>DON'T FOLLOW.<br>SET THE TREND.</h2>
+            <h2>DON'T FOLLOW.<br>DEFINE YOURSELF.</h2>
 
-            <span>NOT MADE TO BLEND.</span>
+            <span>NOT MADE TO BLEND. MADE TO STAND APART.</span>
 
         </section>
 
 
         <!-- THE COLLECTION -->
 
-        <section class="about-introduction">
+        <section class="about-collection">
 
-            <div class="about-section-label">
-                <p class="eyebrow">04 / THE COLLECTION</p>
-            </div>
+            <div class="about-collection-heading">
 
-            <div class="about-introduction-content">
+                <p class="eyebrow">05 / THE ROGUE SELECTION</p>
 
-                <h2>STYLE THAT<br>SPEAKS.</h2>
+                <h2>MORE THAN<br>WHAT YOU WEAR.</h2>
 
                 <p>
-                    Our collection currently focuses on watches
-                    sourced from other brands and selected for
-                    people who appreciate personal style.
-
-                    Whether subtle or bold, the right timepiece
-                    can be more than an accessory. It can be
-                    an expression of who you are.
-
-                    Explore the collection and find something
-                    that feels like you.
+                    A considered selection of fashion, accessories
+                    and everyday essentials for people with their
+                    own sense of style.
                 </p>
 
             </div>
 
+            <div class="collection-categories">
+
+                <div class="collection-category">
+                    <span>01</span>
+                    <h3>TIMEPIECES</h3>
+                    <p>Details that complete the look.</p>
+                </div>
+
+                <div class="collection-category">
+                    <span>02</span>
+                    <h3>CLOTHING</h3>
+                    <p>Everyday style with character.</p>
+                </div>
+
+                <div class="collection-category">
+                    <span>03</span>
+                    <h3>FOOTWEAR</h3>
+                    <p>Make every step count.</p>
+                </div>
+
+                <div class="collection-category">
+                    <span>04</span>
+                    <h3>BAGS & ACCESSORIES</h3>
+                    <p>The details make the difference.</p>
+                </div>
+
+            </div>
+
+            <a href="{{ url_for('products') }}" class="shop-button">
+                EXPLORE THE COLLECTION →
+            </a>
+
         </section>
 
 
-        <!-- OUR AUDIENCE -->
+        <!-- WHO WE ARE FOR -->
 
         <section class="about-philosophy about-audience">
 
             <div class="philosophy-content">
 
-                <p class="eyebrow">05 / WHO WE ARE FOR</p>
+                <p class="eyebrow">06 / WHO WE ARE FOR</p>
 
                 <h2>OWN YOUR<br>IDENTITY.</h2>
 
                 <p>
-                    ROGUE speaks to individuals who aren't afraid
-                    to explore their own identity.
-
-                    Especially to a generation discovering who
-                    they are, defining their own style and
-                    refusing to be limited by expectations.
+                    ROGUE is for individuals who are still exploring,
+                    discovering and defining their own sense of style.
                 </p>
 
                 <p>
-                    Individuality. Uniqueness. Positive rebellion.
-                    Above all, understanding yourself.
+                    For those who appreciate good design without
+                    needing approval. For those who understand that
+                    standing apart does not mean standing above others.
+                </p>
+
+                <p>
+                    Different tastes. Different perspectives.
+                    One shared belief: individuality matters.
                 </p>
 
             </div>
 
             <div class="philosophy-image">
-                <img src="{{ url_for('static', filename='images/watch-2.jpg') }}" alt="ROGUE watch collection">
+
+                <img
+                    src="{{ url_for('static', filename='images/hero-watch.jpg') }}"
+                    alt="The ROGUE lifestyle"
+                    loading="lazy"
+                >
+
             </div>
 
         </section>
 
 
-        <!-- PHOTO GALLERY -->
+        <!-- BRAND GALLERY -->
 
         {% if about_gallery %}
 
-        <section class="about-photo-gallery" style="padding: 80px 8%; background: var(--black);">
+        <section class="about-photo-gallery">
 
             <div class="section-heading">
-                <p class="eyebrow">INSIDE THE ROGUE WORLD</p>
-                <h2>THE ROGUE GALLERY.</h2>
+
+                <div>
+                    <p class="eyebrow">07 / A CLOSER LOOK</p>
+                    <h2>INSIDE THE ROGUE WORLD.</h2>
+                </div>
+
+                <p>
+                    A glimpse of the style, details and identity
+                    behind the brand.
+                </p>
+
             </div>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px;">
+            <div class="rogue-gallery-grid">
 
                 {% for photo in about_gallery %}
 
-                <div style="background: var(--surface); overflow: hidden;">
+                <div class="rogue-gallery-item">
 
                     <img
                         src="{{ url_for('static', filename='images/' + photo.image) }}"
-                        alt="{{ photo.caption or 'ROGUE gallery photograph' }}"
-                        style="width: 100%; height: 300px; object-fit: cover;"
+                        alt="{{ photo.caption or 'ROGUE brand photograph' }}"
+                        loading="lazy"
                     >
 
                     {% if photo.caption %}
-                    <p style="padding: 15px; color: var(--white); font-size: 12px; letter-spacing: 1px;">
-                        {{ photo.caption }}
-                    </p>
+                        <p>{{ photo.caption }}</p>
                     {% endif %}
 
                 </div>
@@ -292,9 +341,9 @@
 
         <!-- CLOSING STATEMENT -->
 
-        <section class="about-statement">
+        <section class="about-statement about-closing-statement">
 
-            <p class="eyebrow">THE ROGUE MINDSET</p>
+            <p class="eyebrow">THE ROGUE STANDARD</p>
 
             <h2>
                 {% if about_content and about_content.closing_heading %}
@@ -313,7 +362,7 @@
 
         <section class="about-cta">
 
-            <p class="eyebrow">FIND YOUR STYLE</p>
+            <p class="eyebrow">YOUR STYLE. YOUR RULES.</p>
 
             <h2>MAKE YOUR<br>STATEMENT.</h2>
 
@@ -321,13 +370,13 @@
                 {% if about_content and about_content.closing_text %}
                     {{ about_content.closing_text }}
                 {% else %}
-                    Discover the collection. Choose what represents
-                    you. Never lose what makes you different.
+                    Explore the ROGUE selection. Find what speaks to you.
+                    Make it yours.
                 {% endif %}
             </p>
 
             <a href="{{ url_for('products') }}" class="shop-button">
-                EXPLORE COLLECTION
+                EXPLORE THE COLLECTION →
             </a>
 
         </section>
@@ -335,13 +384,14 @@
     </main>
 
 
-    <footer>
+    <footer class="footer">
 
         <p>© 2026 ROGUE. ALL RIGHTS RESERVED.</p>
 
-        <p>NOT MADE TO BLEND.</p>
+        <p>NOT MADE TO BLEND. MADE TO STAND APART.</p>
 
     </footer>
 
 </body>
 </html>
+```

@@ -1,10 +1,15 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ROGUE | Products</title>
+
+    <meta name="description" content="Explore the ROGUE collection — distinctive fashion, accessories and lifestyle pieces.">
+
+    <title>ROGUE | The Collection</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
@@ -28,33 +33,67 @@
     <main class="products-page">
 
         <section class="collection-heading">
-            <p class="eyebrow">DISCOVER ROGUE</p>
-            <h1>THE COLLECTION.</h1>
-            <p>Timepieces for those who refuse to blend in.</p>
+
+            <p class="eyebrow">THE ROGUE EDIT / 001</p>
+
+            <h1>DEFINED BY<br><em>INDIVIDUALITY.</em></h1>
+
+            <p>
+                A considered collection of fashion, accessories and
+                everyday essentials. Find your style. Make it yours.
+            </p>
+
+            <span class="collection-count">
+                THE COLLECTION — {{ watches|length }} PIECES
+            </span>
+
         </section>
 
         <section class="product-grid">
 
             {% for watch in watches %}
 
-            <a href="{{ url_for('product_detail', watch_id=watch.id) }}" class="product-card">
+            <a href="{{ url_for('product_detail', watch_id=watch.id) }}"
+               class="product-card">
 
                 <div class="product-image">
+
+                    {% if watch.image %}
 
                     <img
                         src="{{ url_for('static', filename='images/' + watch.image) }}"
                         alt="{{ watch.name }}"
+                        loading="lazy"
                     >
+
+                    {% else %}
+
+                    <div class="slide-placeholder">
+                        <p>ROGUE</p>
+                    </div>
+
+                    {% endif %}
 
                     {% if watch.status == "NEW ARRIVAL" %}
                         <span class="product-tag">NEW ARRIVAL</span>
+
                     {% elif watch.status == "SPECIAL OFFER" %}
-                        <span class="product-tag sale-tag">SALE</span>
+                        <span class="product-tag sale-tag">SPECIAL OFFER</span>
                     {% endif %}
 
                 </div>
 
                 <div class="product-info">
+
+                    <div class="product-card-topline">
+                        <span class="product-category">
+                            {{ watch.category }}
+                        </span>
+
+                        <span class="product-index">
+                            R / {{ "%02d"|format(loop.index) }}
+                        </span>
+                    </div>
 
                     <h3>{{ watch.name }}</h3>
 
@@ -70,11 +109,24 @@
 
                     </p>
 
-                    <span class="view-product">VIEW PRODUCT →</span>
+                    <span class="view-product">
+                        DISCOVER PIECE →
+                    </span>
 
                 </div>
 
             </a>
+
+            {% else %}
+
+            <div class="catalogue-empty">
+                <p class="eyebrow">SOMETHING NEW IS COMING</p>
+                <h2>THE COLLECTION<br><em>IS LOADING.</em></h2>
+                <p>We're preparing the next selection. Check back soon.</p>
+                <a href="{{ url_for('home') }}" class="shop-button">
+                    BACK TO HOME
+                </a>
+            </div>
 
             {% endfor %}
 
@@ -84,8 +136,10 @@
 
     <footer>
         <p>© 2026 ROGUE. ALL RIGHTS RESERVED.</p>
-        <p>NOT MADE TO BLEND.</p>
+        <p>NOT MADE TO BLEND. MADE TO STAND APART.</p>
     </footer>
 
 </body>
+
 </html>
+```

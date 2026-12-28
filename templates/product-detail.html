@@ -1,11 +1,141 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Discover {{ watch.name }} at ROGUE. Distinctive fashion and lifestyle pieces.">
+
     <title>ROGUE | {{ watch.name }}</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        /* CUSTOMER ORDER FORM */
+
+        .rogue-order-form {
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+            margin-top: 22px;
+            width: 100%;
+        }
+
+        .rogue-order-intro {
+            color: inherit;
+            font-size: 13px;
+            line-height: 1.7;
+            opacity: 0.75;
+            margin: 0;
+        }
+
+        .rogue-form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .rogue-form-field label {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .rogue-form-field input,
+        .rogue-form-field textarea,
+        .rogue-form-field select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px 15px;
+            border: 1px solid rgba(128, 128, 128, 0.35);
+            border-radius: 3px;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .rogue-form-field input:focus,
+        .rogue-form-field textarea:focus,
+        .rogue-form-field select:focus {
+            border-color: #e51d38;
+        }
+
+        .rogue-form-field textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .rogue-form-field input::placeholder,
+        .rogue-form-field textarea::placeholder {
+            color: inherit;
+            opacity: 0.45;
+        }
+
+        .rogue-form-field select option {
+            color: #111;
+            background: #fff;
+        }
+
+        .rogue-required {
+            color: #e51d38;
+        }
+
+        .rogue-optional {
+            font-size: 10px;
+            font-weight: 500;
+            opacity: 0.6;
+            letter-spacing: 0.5px;
+        }
+
+        .rogue-order-submit {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            font: inherit;
+        }
+
+        .rogue-order-submit:focus-visible {
+            outline: 2px solid #e51d38;
+            outline-offset: 4px;
+        }
+
+        .rogue-form-note {
+            font-size: 11px;
+            line-height: 1.7;
+            opacity: 0.65;
+            margin: 0;
+        }
+
+        .rogue-form-error {
+            padding: 12px 14px;
+            margin: 12px 0;
+            border-left: 3px solid #e51d38;
+            background: rgba(229, 29, 56, 0.08);
+            color: inherit;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 600px) {
+            .rogue-order-form {
+                gap: 15px;
+            }
+
+            .rogue-form-field input,
+            .rogue-form-field textarea,
+            .rogue-form-field select {
+                font-size: 16px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -17,7 +147,11 @@
 
         <nav class="navigation">
             <a href="{{ url_for('home') }}">HOME</a>
-            <a href="{{ url_for('products') }}">PRODUCTS</a>
+
+            <a href="{{ url_for('products') }}" class="active">
+                PRODUCTS
+            </a>
+
             <a href="{{ url_for('about') }}">ABOUT</a>
             <a href="{{ url_for('contact') }}">CONTACT</a>
         </nav>
@@ -33,29 +167,45 @@
             <span>{{ watch.name }}</span>
         </div>
 
+        {% set available = watch.is_available %}
+
         <section class="product-detail">
 
             <div class="detail-image">
+
                 {% if watch.image %}
-                <img
-                    src="{{ url_for('static', filename='images/' + watch.image) }}"
-                    alt="{{ watch.name }}"
-                >
+                    <img
+                        src="{{ url_for('static', filename='images/' + watch.image) }}"
+                        alt="{{ watch.name }}"
+                    >
+                {% else %}
+                    <div class="slide-placeholder">
+                        <p>ROGUE</p>
+                    </div>
                 {% endif %}
-                <div class="detail-image-label">ROGUE TIMEPIECES</div>
+
+                <div class="detail-image-label">
+                    ROGUE / SELECTED PIECE
+                </div>
+
             </div>
 
             <div class="detail-information">
 
-                <p class="eyebrow">{{ watch.category }}</p>
+                <p class="eyebrow">
+                    {{ watch.category or 'ROGUE COLLECTION' }}
+                </p>
 
                 <h1>{{ watch.name }}</h1>
 
-                <p class="detail-subtitle">{{ watch.description }}</p>
+                <p class="detail-subtitle">
+                    {{ watch.description or 'A distinctive piece from the ROGUE collection.' }}
+                </p>
 
                 <div class="detail-price-area">
 
-                    {% if watch.old_price %}
+                    {% if watch.old_price and watch.old_price > watch.price %}
+
                         <span class="detail-old-price">
                             ₦{{ "{:,.0f}".format(watch.old_price) }}
                         </span>
@@ -65,6 +215,7 @@
                         <span class="detail-discount">
                             SAVE {{ discount }}%
                         </span>
+
                     {% endif %}
 
                     <p class="detail-price">
@@ -73,75 +224,176 @@
 
                 </div>
 
-                <div class="availability">
+                <!-- PRODUCT AVAILABILITY -->
+
+                <div class="availability {{ 'available' if available else 'sold-out' }}">
+
                     <span class="availability-dot"></span>
-                    <span>{{ watch.status }}</span>
+
+                    <span class="availability-text">
+                        {{ 'AVAILABLE' if available else 'SOLD OUT' }}
+                    </span>
+
                 </div>
 
-                {% set order_message =
-                    "Hello ROGUE, I would like to order this watch:\n\n"
-                    ~ "PRODUCT: " ~ watch.name ~ "\n"
-                    ~ "CATEGORY: " ~ (watch.category or "Not specified") ~ "\n"
-                    ~ "PRICE: NGN " ~ "{:,.0f}".format(watch.price) ~ "\n"
-                    ~ "ORIGINAL PRICE: "
-                    ~ ("NGN " ~ "{:,.0f}".format(watch.old_price) if watch.old_price else "Not applicable") ~ "\n"
-                    ~ "DESCRIPTION: " ~ (watch.description or "Not specified") ~ "\n"
-                    ~ "MOVEMENT: " ~ (watch.get('movement') or "To be confirmed") ~ "\n"
-                    ~ "STRAP MATERIAL: " ~ (watch.get('strap_material') or "To be confirmed") ~ "\n"
-                    ~ "DIAL COLOUR: " ~ (watch.get('dial_colour') or "To be confirmed") ~ "\n"
-                    ~ "WATER RESISTANCE: " ~ (watch.get('water_resistance') or "To be confirmed") ~ "\n"
-                    ~ "AVAILABILITY: " ~ (watch.status or "To be confirmed") ~ "\n\n"
-                    ~ "Please provide details on how to complete my order."
-                %}
+                <!-- ORDER FORM FEEDBACK -->
 
-                {% if contact_info and contact_info.whatsapp_number %}
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="rogue-form-error" role="alert">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
 
-                <a
-                    href="https://wa.me/{{ contact_info.whatsapp_number | replace('+', '') | replace(' ', '') | replace('-', '') }}?text={{ order_message|urlencode }}"
-                    class="whatsapp-order"
-                    target="_blank"
-                    rel="noopener"
-                >
-                    ORDER VIA WHATSAPP
-                </a>
+                <!-- CUSTOMER ORDER FORM -->
+
+                {% if not available %}
+
+                    <p class="order-note">
+                        This piece is currently sold out.
+                        Contact us for updates on future availability.
+                    </p>
 
                 {% else %}
 
-                <p class="order-note">
-                    WhatsApp ordering is currently unavailable.
-                    Please visit our Contact page for assistance.
-                </p>
+                    <form
+                        class="rogue-order-form"
+                        method="POST"
+                        action="{{ url_for('order_product', watch_id=watch.id) }}"
+                    >
+
+                        <p class="rogue-order-intro">
+                            Interested in this piece? Enter your details below
+                            and continue to WhatsApp to complete your enquiry.
+                        </p>
+
+                        {% if (watch.stock_quantity or 0) <= 0 and available_variants %}
+
+                            <div class="rogue-form-field">
+
+                                <label for="variant_id">
+                                    Select Your Option
+                                    <span class="rogue-required">*</span>
+                                </label>
+
+                                <select
+                                    id="variant_id"
+                                    name="variant_id"
+                                    required
+                                >
+                                    <option value="">Choose an available option</option>
+
+                                    {% for variant in available_variants %}
+
+                                        <option value="{{ variant.id }}">
+                                            {{ variant.colour or 'Standard' }}
+                                            {% if variant.size %}
+                                                — {{ variant.size }}
+                                            {% endif %}
+                                            ({{ variant.stock_quantity }} available)
+                                        </option>
+
+                                    {% endfor %}
+
+                                </select>
+
+                            </div>
+
+                        {% endif %}
+
+                        <div class="rogue-form-field">
+
+                            <label for="customer_name">
+                                Your Full Name
+                                <span class="rogue-required">*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="customer_name"
+                                name="customer_name"
+                                placeholder="Enter your name"
+                                maxlength="100"
+                                autocomplete="name"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="rogue-form-field">
+
+                            <label for="delivery_address">
+                                Delivery Address
+                                <span class="rogue-optional">(Optional)</span>
+                            </label>
+
+                            <textarea
+                                id="delivery_address"
+                                name="delivery_address"
+                                placeholder="Enter your delivery address if available"
+                                maxlength="500"
+                                autocomplete="street-address"
+                            ></textarea>
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="whatsapp-order rogue-order-submit"
+                        >
+                            CONTINUE TO WHATSAPP →
+                        </button>
+
+                        <p class="rogue-form-note">
+                            Your details and selected product information
+                            will be included in your WhatsApp message.
+                        </p>
+
+                    </form>
 
                 {% endif %}
-
-                <p class="order-note">
-                    Your selected watch details will be included in your WhatsApp message.
-                </p>
 
                 <div class="detail-divider"></div>
 
                 <div class="detail-section">
-                    <h2>SPECIFICATIONS</h2>
 
+                    <h2>PRODUCT DETAILS</h2>
+
+                    {% if watch.movement %}
                     <div class="specification">
                         <span>Movement</span>
-                        <span>{{ watch.get('movement') or 'To be confirmed' }}</span>
+                        <span>{{ watch.movement }}</span>
                     </div>
+                    {% endif %}
 
+                    {% if watch.strap_material %}
                     <div class="specification">
                         <span>Strap Material</span>
-                        <span>{{ watch.get('strap_material') or 'To be confirmed' }}</span>
+                        <span>{{ watch.strap_material }}</span>
                     </div>
+                    {% endif %}
 
+                    {% if watch.dial_colour %}
                     <div class="specification">
-                        <span>Dial</span>
-                        <span>{{ watch.get('dial_colour') or 'To be confirmed' }}</span>
+                        <span>Dial Colour</span>
+                        <span>{{ watch.dial_colour }}</span>
                     </div>
+                    {% endif %}
 
+                    {% if watch.water_resistance %}
                     <div class="specification">
                         <span>Water Resistance</span>
-                        <span>{{ watch.get('water_resistance') or 'To be confirmed' }}</span>
+                        <span>{{ watch.water_resistance }}</span>
                     </div>
+                    {% endif %}
+
+                    {% if not watch.movement and not watch.strap_material and not watch.dial_colour and not watch.water_resistance %}
+                    <p>Additional product information is available on request.</p>
+                    {% endif %}
+
                 </div>
 
             </div>
@@ -149,6 +401,8 @@
         </section>
 
         <section class="payment-section">
+
+            <p class="eyebrow">A SECURE PURCHASE</p>
             <h2>PAYMENT INFORMATION</h2>
 
             <div class="payment-card">
@@ -158,48 +412,55 @@
                 </p>
 
                 <p>
-                    Please confirm all payment details through our official
+                    Always confirm payment details through our official
                     WhatsApp contact before making a transfer.
                 </p>
             </div>
+
         </section>
 
         <section class="delivery-section">
-            <h2>DELIVERY INFORMATION</h2>
+
+            <p class="eyebrow">FROM OUR COLLECTION TO YOU</p>
+            <h2>THE ORDER PROCESS</h2>
 
             <div class="delivery-grid">
 
                 <div class="delivery-item">
-                    <h3>01. PLACE YOUR ORDER</h3>
-                    <p>Contact us on WhatsApp to confirm your selected watch.</p>
+                    <h3>01. MAKE AN ENQUIRY</h3>
+                    <p>Send your selected product details to us through WhatsApp.</p>
                 </div>
 
                 <div class="delivery-item">
-                    <h3>02. CONFIRM PAYMENT</h3>
-                    <p>Our team will provide the necessary payment information.</p>
+                    <h3>02. CONFIRM YOUR ORDER</h3>
+                    <p>We'll confirm availability, payment and delivery arrangements.</p>
                 </div>
 
                 <div class="delivery-item">
-                    <h3>03. RECEIVE YOUR WATCH</h3>
-                    <p>Delivery arrangements will be confirmed with you.</p>
+                    <h3>03. RECEIVE YOUR PIECE</h3>
+                    <p>Your delivery details will be arranged with you directly.</p>
                 </div>
 
             </div>
+
         </section>
 
         <section class="product-extra">
 
             <div class="extra-block">
-                <h2>ABOUT THIS WATCH</h2>
-                <p>{{ watch.description }}</p>
+                <p class="eyebrow">01 / THE DETAILS</p>
+                <h2>ABOUT THIS PIECE</h2>
+                <p>
+                    {{ watch.description or 'Discover more about this piece by contacting ROGUE.' }}
+                </p>
             </div>
 
             <div class="extra-block">
-                <h2>WHAT'S IN THE BOX?</h2>
+                <p class="eyebrow">02 / WHAT TO EXPECT</p>
+                <h2>WHAT'S INCLUDED?</h2>
                 <p>
-                    Your ROGUE timepiece and its accompanying packaging.
-                    Please contact us if you need confirmation of the
-                    specific items included with this model.
+                    Contact ROGUE to confirm the specific items and accessories
+                    included with this product.
                 </p>
             </div>
 
@@ -208,23 +469,33 @@
         <section class="recommended-products">
 
             <div class="recommendation-heading">
-                <p class="eyebrow">DISCOVER MORE</p>
-                <h2>YOU MAY ALSO LIKE</h2>
+                <p class="eyebrow">COMPLETE YOUR LOOK</p>
+                <h2>YOU MAY ALSO LIKE.</h2>
             </div>
 
             <div class="recommendation-grid">
 
                 {% for recommended in recommended_watches %}
 
-                <div class="recommendation-card">
+                <a
+                    href="{{ url_for('product_detail', watch_id=recommended.id) }}"
+                    class="recommendation-card"
+                >
 
                     <div class="recommendation-image">
+
                         {% if recommended.image %}
-                        <img
-                            src="{{ url_for('static', filename='images/' + recommended.image) }}"
-                            alt="{{ recommended.name }}"
-                        >
+                            <img
+                                src="{{ url_for('static', filename='images/' + recommended.image) }}"
+                                alt="{{ recommended.name }}"
+                                loading="lazy"
+                            >
+                        {% else %}
+                            <div class="slide-placeholder">
+                                <p>ROGUE</p>
+                            </div>
                         {% endif %}
+
                     </div>
 
                     <div class="recommendation-info">
@@ -234,12 +505,14 @@
                             ₦{{ "{:,.0f}".format(recommended.price) }}
                         </p>
 
-                        <a href="{{ url_for('product_detail', watch_id=recommended.id) }}">
-                            VIEW PRODUCT
-                        </a>
+                        <span>DISCOVER PIECE →</span>
                     </div>
 
-                </div>
+                </a>
+
+                {% else %}
+
+                <p>More pieces coming soon.</p>
 
                 {% endfor %}
 
@@ -248,12 +521,15 @@
         </section>
 
         <section class="product-final-cta">
+
+            <p class="eyebrow">YOUR STYLE. YOUR STATEMENT.</p>
             <h2>NOT MADE TO BLEND.</h2>
             <p>Find your next statement piece.</p>
 
             <a href="{{ url_for('products') }}" class="shop-button">
                 EXPLORE THE COLLECTION
             </a>
+
         </section>
 
     </main>

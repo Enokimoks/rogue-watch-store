@@ -4,166 +4,238 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ROGUE | Contact Us</title>
+    <meta name="description" content="Get in touch with ROGUE for product enquiries, orders and customer support.">
+    <title>ROGUE | Get in Touch</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
 
-    <header class="header">
-        <a href="{{ url_for('home') }}" class="logo">
-            <img src="{{ url_for('static', filename='images/rogue-logo.png') }}" alt="ROGUE">
-        </a>
+<header class="header">
+    <a href="{{ url_for('home') }}" class="logo">
+        <img src="{{ url_for('static', filename='images/rogue-logo.png') }}" alt="ROGUE">
+    </a>
 
-        <nav class="navigation">
-            <a href="{{ url_for('home') }}">HOME</a>
-            <a href="{{ url_for('products') }}">PRODUCTS</a>
-            <a href="{{ url_for('about') }}">ABOUT</a>
-            <a href="{{ url_for('contact') }}" class="active">CONTACT</a>
-        </nav>
-    </header>
+    <nav class="navigation">
+        <a href="{{ url_for('home') }}">HOME</a>
+        <a href="{{ url_for('products') }}">PRODUCTS</a>
+        <a href="{{ url_for('about') }}">ABOUT</a>
+        <a href="{{ url_for('contact') }}" class="active">CONTACT</a>
+    </nav>
+</header>
 
-    <main class="contact-page">
 
-        <section class="contact-hero">
-            <p class="eyebrow">WE'RE HERE FOR YOU</p>
-            <h1>GET IN TOUCH</h1>
-            <p>LET'S TALK.</p>
-        </section>
+<main class="contact-page">
 
-        <section class="contact-content">
+    <!-- CONTACT HERO -->
 
-            <div class="contact-intro">
-                <p class="eyebrow">CONTACT ROGUE</p>
+    <section class="contact-hero">
+        <div class="contact-hero-inner">
+            <p class="eyebrow">THE CONVERSATION STARTS HERE</p>
+            <h1>LET'S<br>CONNECT.</h1>
+            <p class="contact-hero-description">
+                Questions, enquiries, orders or just saying hello.
+                We're always glad to hear from you.
+            </p>
+            <span class="contact-hero-index">ROGUE / CUSTOMER EXPERIENCE</span>
+        </div>
+    </section>
 
-                <h2>
-                    {{ contact_info.contact_heading if contact_info and contact_info.contact_heading else "Have a question?" }}
-                </h2>
+
+    <!-- INTRODUCTION -->
+
+    <section class="contact-content">
+
+        <div class="contact-intro">
+            <p class="eyebrow">01 / GET IN TOUCH</p>
+
+            <h2>
+                {{ contact_info.contact_heading if contact_info and contact_info.contact_heading else "GOOD STYLE. GOOD CONVERSATIONS." }}
+            </h2>
+
+            <p>
+                {{ contact_info.contact_message if contact_info and contact_info.contact_message else "Looking for something specific? Need help with an order? Want to know more about an item in our collection? Reach out to the ROGUE team. We'll be happy to assist." }}
+            </p>
+
+            <div class="contact-intro-note">
+                <span class="contact-note-line"></span>
+                <span>YOUR STYLE. YOUR RULES. OUR DOOR IS OPEN.</span>
+            </div>
+        </div>
+
+
+        <!-- CONTACT OPTIONS -->
+
+        <div class="contact-options">
+
+            <!-- WHATSAPP -->
+
+            <div class="contact-card contact-card-featured">
+                <span class="contact-card-number">01</span>
+                <p class="eyebrow">DIRECT COMMUNICATION</p>
+                <h3>LET'S TALK.</h3>
 
                 <p>
-                    {{ contact_info.contact_message if contact_info and contact_info.contact_message else "Whether you're interested in a watch, need more information, or simply want to connect, we'd be glad to hear from you." }}
+                    For orders, product questions, availability,
+                    pricing and general enquiries, reach us directly
+                    on WhatsApp.
                 </p>
+
+                {% if contact_info and contact_info.whatsapp_number %}
+                <a
+                    href="https://wa.me/{{ contact_info.whatsapp_number | replace('+', '') | replace(' ', '') | replace('-', '') }}"
+                    target="_blank"
+                    rel="noopener"
+                    class="contact-card-link"
+                >
+                    CHAT WITH ROGUE <span>↗</span>
+                </a>
+                {% else %}
+                <span class="contact-unavailable">WHATSAPP DETAILS COMING SOON</span>
+                {% endif %}
             </div>
 
-            <div class="contact-options">
 
-                <!-- WHATSAPP -->
-                <div class="contact-card">
-                    <h3>WHATSAPP</h3>
+            <!-- PRODUCTS -->
 
-                    <p>
-                        Reach us directly on WhatsApp for orders and general enquiries.
-                    </p>
+            <div class="contact-card">
+                <span class="contact-card-number">02</span>
+                <p class="eyebrow">FIND YOUR NEXT FAVOURITE</p>
+                <h3>THE COLLECTION.</h3>
 
-                    {% if contact_info and contact_info.whatsapp_number %}
-                    <a
-                        href="https://wa.me/{{ contact_info.whatsapp_number | replace('+', '') | replace(' ', '') | replace('-', '') }}"
-                        target="_blank"
-                        rel="noopener"
-                    >
-                        CHAT WITH US
-                    </a>
-                    {% else %}
-                    <span>WHATSAPP DETAILS COMING SOON</span>
+                <p>
+                    Explore our selection of timepieces, clothing,
+                    footwear, bags and accessories. Found something
+                    you like? Get in touch to enquire.
+                </p>
+
+                <a href="{{ url_for('products') }}" class="contact-card-link">
+                    EXPLORE PRODUCTS <span>↗</span>
+                </a>
+            </div>
+
+
+            <!-- SOCIAL MEDIA -->
+
+            <div class="contact-card">
+                <span class="contact-card-number">03</span>
+                <p class="eyebrow">FOLLOW THE BRAND</p>
+                <h3>STAY CONNECTED.</h3>
+
+                <p>
+                    Follow ROGUE for new arrivals, product updates,
+                    announcements and a closer look at the brand.
+                </p>
+
+                <div class="contact-social-links">
+                    {% if contact_info and contact_info.instagram_url %}
+                    <a href="{{ contact_info.instagram_url }}" target="_blank" rel="noopener">INSTAGRAM ↗</a>
+                    {% endif %}
+
+                    {% if contact_info and contact_info.facebook_url %}
+                    <a href="{{ contact_info.facebook_url }}" target="_blank" rel="noopener">FACEBOOK ↗</a>
+                    {% endif %}
+
+                    {% if contact_info and contact_info.tiktok_url %}
+                    <a href="{{ contact_info.tiktok_url }}" target="_blank" rel="noopener">TIKTOK ↗</a>
+                    {% endif %}
+
+                    {% if not contact_info or not (contact_info.instagram_url or contact_info.facebook_url or contact_info.tiktok_url) %}
+                    <span class="contact-unavailable">SOCIAL LINKS COMING SOON</span>
                     {% endif %}
                 </div>
+            </div>
 
-                <!-- PRODUCT ENQUIRIES -->
-                <div class="contact-card">
-                    <h3>PRODUCT ENQUIRIES</h3>
 
-                    <p>
-                        Interested in a particular watch? Explore our collection
-                        and find your next timepiece.
-                    </p>
+            <!-- OTHER CONTACT DETAILS -->
 
-                    <a href="{{ url_for('products') }}">VIEW COLLECTION</a>
-                </div>
+            {% if contact_info and (contact_info.phone_number or contact_info.email or contact_info.business_address or contact_info.opening_hours) %}
+            <div class="contact-card">
+                <span class="contact-card-number">04</span>
+                <p class="eyebrow">ADDITIONAL INFORMATION</p>
+                <h3>THE DETAILS.</h3>
 
-                <!-- SOCIAL MEDIA -->
-                <div class="contact-card">
-                    <h3>SOCIAL MEDIA</h3>
-
-                    <p>
-                        Follow ROGUE for new arrivals, updates, and more.
-                    </p>
-
-                    {% if contact_info and (contact_info.instagram_url or contact_info.facebook_url or contact_info.tiktok_url) %}
-
-                        {% if contact_info.instagram_url %}
-                        <a href="{{ contact_info.instagram_url }}" target="_blank" rel="noopener">
-                            INSTAGRAM
-                        </a>
-                        {% endif %}
-
-                        {% if contact_info.facebook_url %}
-                        <a href="{{ contact_info.facebook_url }}" target="_blank" rel="noopener">
-                            FACEBOOK
-                        </a>
-                        {% endif %}
-
-                        {% if contact_info.tiktok_url %}
-                        <a href="{{ contact_info.tiktok_url }}" target="_blank" rel="noopener">
-                            TIKTOK
-                        </a>
-                        {% endif %}
-
-                    {% else %}
-                    <span>SOCIAL LINKS COMING SOON</span>
-                    {% endif %}
-                </div>
-
-                <!-- DIRECT CONTACT DETAILS -->
-                {% if contact_info and (contact_info.phone_number or contact_info.email or contact_info.business_address or contact_info.opening_hours) %}
-                <div class="contact-card">
-                    <h3>MORE INFORMATION</h3>
-
-                    {% if contact_info.phone_number %}
-                    <p>
-                        PHONE:
-                        <a href="tel:{{ contact_info.phone_number }}">
-                            {{ contact_info.phone_number }}
-                        </a>
-                    </p>
-                    {% endif %}
-
-                    {% if contact_info.email %}
-                    <p>
-                        EMAIL:
-                        <a href="mailto:{{ contact_info.email }}">
-                            {{ contact_info.email }}
-                        </a>
-                    </p>
-                    {% endif %}
-
-                    {% if contact_info.business_address %}
-                    <p>ADDRESS: {{ contact_info.business_address }}</p>
-                    {% endif %}
-
-                    {% if contact_info.opening_hours %}
-                    <p>OPENING HOURS: {{ contact_info.opening_hours }}</p>
-                    {% endif %}
+                {% if contact_info.phone_number %}
+                <div class="contact-detail-row">
+                    <span>PHONE</span>
+                    <a href="tel:{{ contact_info.phone_number }}">{{ contact_info.phone_number }}</a>
                 </div>
                 {% endif %}
 
+                {% if contact_info.email %}
+                <div class="contact-detail-row">
+                    <span>EMAIL</span>
+                    <a href="mailto:{{ contact_info.email }}">{{ contact_info.email }}</a>
+                </div>
+                {% endif %}
+
+                {% if contact_info.business_address %}
+                <div class="contact-detail-row">
+                    <span>ADDRESS</span>
+                    <p>{{ contact_info.business_address }}</p>
+                </div>
+                {% endif %}
+
+                {% if contact_info.opening_hours %}
+                <div class="contact-detail-row">
+                    <span>AVAILABILITY</span>
+                    <p>{{ contact_info.opening_hours }}</p>
+                </div>
+                {% endif %}
             </div>
-        </section>
+            {% endif %}
 
-        <section class="contact-bottom">
-            <h2>MAKE YOUR STATEMENT.</h2>
-            <p>Find the watch that stands apart.</p>
+        </div>
 
-            <a href="{{ url_for('products') }}" class="shop-button">
-                EXPLORE THE COLLECTION
-            </a>
-        </section>
+    </section>
 
-    </main>
 
-    <footer class="footer">
-        <p>© ROGUE. ALL RIGHTS RESERVED.</p>
-        <p>NOT MADE TO BLEND. MADE TO STAND APART.</p>
-    </footer>
+    <!-- CUSTOMER EXPERIENCE -->
+
+    <section class="contact-experience">
+        <div class="contact-experience-content">
+            <p class="eyebrow">02 / THE ROGUE EXPERIENCE</p>
+            <h2>GOOD CHOICES<br>START WITH A<br>CONVERSATION.</h2>
+        </div>
+
+        <div class="contact-experience-copy">
+            <p>
+                Whether you're choosing an everyday essential,
+                searching for a statement piece or checking on
+                an order, we're here to make the experience
+                straightforward.
+            </p>
+
+            <p>
+                Tell us what you're looking for.
+                We'll take it from there.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- FINAL CALL TO ACTION -->
+
+    <section class="contact-bottom">
+        <p class="eyebrow">YOUR NEXT MOVE</p>
+        <h2>FIND YOUR<br>OWN STANDARD.</h2>
+        <p>
+            Discover pieces that speak to your style.
+            Never settle for blending in.
+        </p>
+
+        <a href="{{ url_for('products') }}" class="shop-button">
+            EXPLORE THE COLLECTION
+        </a>
+    </section>
+
+</main>
+
+
+<footer class="footer">
+    <p>© 2026 ROGUE. ALL RIGHTS RESERVED.</p>
+    <p>NOT MADE TO BLEND. MADE TO STAND APART.</p>
+</footer>
 
 </body>
 </html>

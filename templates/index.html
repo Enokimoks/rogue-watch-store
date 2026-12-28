@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,60 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="description" content="ROGUE — A curated fashion and lifestyle destination. Not Made to Blend. Made to Stand Apart.">
+
     <title>ROGUE | Not Made to Blend</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-
-    <style>
-        .announcement-section {
-            background: #18181B;
-            border-bottom: 1px solid #333;
-            padding: 18px 25px;
-            text-align: center;
-        }
-
-        .announcement-item {
-            margin-bottom: 12px;
-        }
-
-        .announcement-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .announcement-label {
-            color: #E51D38;
-            font-size: 11px;
-            font-weight: bold;
-            letter-spacing: 3px;
-            margin-bottom: 7px;
-        }
-
-        .announcement-item h2 {
-            color: #F5F5F3;
-            font-size: 18px;
-            letter-spacing: 1px;
-            margin-bottom: 5px;
-        }
-
-        .announcement-item p {
-            color: #99999E;
-            font-size: 13px;
-            line-height: 1.6;
-        }
-    </style>
 </head>
 
 <body>
 
-    <!-- HEADER -->
-
     <header class="header">
-
         <a href="{{ url_for('home') }}" class="logo">
-            <img
-                src="{{ url_for('static', filename='images/rogue-logo.png') }}"
-                alt="ROGUE"
-            >
+            <img src="{{ url_for('static', filename='images/rogue-logo.png') }}" alt="ROGUE">
         </a>
 
         <nav class="navigation">
@@ -68,16 +25,11 @@
             <a href="{{ url_for('about') }}">ABOUT</a>
             <a href="{{ url_for('contact') }}">CONTACT</a>
         </nav>
-
     </header>
-
 
     <main>
 
-        <!-- ANNOUNCEMENTS -->
-
         {% if announcements %}
-
         <section class="announcement-section">
 
             {% for announcement in announcements %}
@@ -97,27 +49,43 @@
             {% endfor %}
 
         </section>
-
         {% endif %}
 
 
-        <!-- HERO SECTION -->
+        <!-- =========================================
+             HOMEPAGE HERO
+             Image is now controlled through Flask Admin.
+             ========================================= -->
 
         <section class="hero">
 
+            {% if homepage_settings and homepage_settings.hero_image %}
+
             <img
-                src="{{ url_for('static', filename='images/hero-watch.jpg') }}"
-                alt="ROGUE watch collection"
+                src="{{ url_for('static', filename='images/' + homepage_settings.hero_image) }}"
+                alt="ROGUE fashion and lifestyle collection"
                 class="hero-image"
             >
+
+            {% endif %}
 
             <div class="hero-overlay"></div>
 
             <div class="hero-content">
 
-                <p class="eyebrow">ROGUE COLLECTION</p>
+                <p class="eyebrow">
+                    A CURATED FASHION & LIFESTYLE DESTINATION
+                </p>
 
-                <h1>NOT MADE<br>TO BLEND.</h1>
+                <h1>
+                    NOT MADE<br>
+                    <em>TO BLEND.</em>
+                </h1>
+
+                <p class="hero-description">
+                    Distinctive pieces. Individual expression.
+                    A different standard of style.
+                </p>
 
                 <a href="{{ url_for('products') }}" class="shop-button">
                     EXPLORE COLLECTION
@@ -125,18 +93,44 @@
 
             </div>
 
+            <div class="hero-art">
+
+                <div class="hero-art-ring"></div>
+
+                <span class="hero-art-word">R</span>
+
+                <span class="hero-art-index">
+                    ROGUE / 001
+                </span>
+
+            </div>
+
         </section>
 
 
-        <!-- RECENT ARRIVALS -->
+        <!-- =========================================
+             RECENT ARRIVALS
+             ========================================= -->
 
         <section class="recent-updates">
 
             <div class="section-heading">
 
-                <p class="eyebrow">THE LATEST</p>
+                <div>
 
-                <h2>RECENT ARRIVALS</h2>
+                    <p class="eyebrow">
+                        FRESH FINDS. DISTINCTIVE STYLE.
+                    </p>
+
+                    <h2>
+                        RECENT <em>ARRIVALS.</em>
+                    </h2>
+
+                </div>
+
+                <p class="section-heading-note">
+                    Discover the latest additions to the ROGUE collection.
+                </p>
 
             </div>
 
@@ -155,6 +149,7 @@
                     <img
                         src="{{ url_for('static', filename='images/' + watch.image) }}"
                         alt="{{ watch.name }}"
+                        loading="lazy"
                     >
 
                     {% else %}
@@ -170,7 +165,9 @@
 
                         <h3>{{ watch.name }}</h3>
 
-                        <p>₦{{ "{:,.0f}".format(watch.price) }}</p>
+                        <p>
+                            ₦{{ "{:,.0f}".format(watch.price) }}
+                        </p>
 
                     </div>
 
@@ -191,16 +188,21 @@
     </main>
 
 
-    <!-- FOOTER -->
+    <!-- =========================================
+         FOOTER
+         ========================================= -->
 
     <footer>
 
-        <p>© 2026 ROGUE. ALL RIGHTS RESERVED.</p>
+        <p>
+            © 2026 ROGUE. ALL RIGHTS RESERVED.
+        </p>
 
-        <p>NOT MADE TO BLEND.</p>
+        <p>
+            NOT MADE TO BLEND. MADE TO STAND APART.
+        </p>
 
     </footer>
 
 </body>
-
 </html>

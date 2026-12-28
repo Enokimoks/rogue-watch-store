@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROGUE | Admin Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #09090A;
+            color: #F5F5F3;
+            font-family: Arial, Helvetica, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        .brand img {
+            width: 175px;
+            max-width: 70%;
+            height: auto;
+            margin-bottom: 18px;
+        }
+
+        .brand p {
+            color: #999;
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .login-card {
+            background: #18181B;
+            border: 1px solid #303034;
+            padding: 38px 32px;
+        }
+
+        .login-card h1 {
+            font-size: 25px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .login-card .subtitle {
+            color: #999;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            color: #ccc;
+            text-transform: uppercase;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            background: #09090A;
+            border: 1px solid #38383D;
+            color: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #E51D38;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: #E51D38;
+            color: white;
+            border: none;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #bd142b;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            background: #35141b;
+            color: #ff8798;
+            border: 1px solid #692331;
+        }
+
+        .footer {
+            text-align: center;
+            color: #666;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-top: 28px;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 30px 22px;
+            }
+
+            .login-card h1 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <div class="brand">
+            <img src="{{ url_for('static', filename='images/rogue-logo.png') }}"
+                 alt="ROGUE Logo">
+
+            <p>Not Made to Blend</p>
+        </div>
+
+        <section class="login-card">
+
+            <h1>ADMIN ACCESS</h1>
+
+            <p class="subtitle">
+                Welcome to ROGUE Management.
+                Sign in to manage your store.
+            </p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="message">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST">
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter admin username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter admin password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit">
+                    SIGN IN
+                </button>
+
+            </form>
+
+        </section>
+
+        <p class="footer">
+            ROGUE MANAGEMENT SYSTEM
+        </p>
+
+    </main>
+
+</body>
+</html>
